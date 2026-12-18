@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nimai Pathshala — Sutra · Stotra · Shastra</title>
+
+  <!-- Google Fonts: Cinzel (serif headings), Poppins (body), Noto Sans Devanagari (Sanskrit/Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --black: #0B0B0B;
+      --black-soft: #171614;
+      --gold: #9C7F3C;
+      --gold-hi: #C9A24D;
+      --gold-soft: #F6EED9;
+      --gold-pale: #FBF7EC;
+      --cream: #FAF7F0;
+      --white: #FFFFFF;
+      --charcoal: #1E1E22;
+      --muted: #666158;
+      --border: #E7DEC8;
+      --success: #1B7F4B;
+      --success-bg: #E8F6EE;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --danger: #B71C1C;
+      --danger-bg: #FDEAEA;
+      --shadow-sm: 0 2px 8px rgba(11, 11, 11, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 11, 11, 0.10);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-serif: 'Cinzel', Georgia, serif;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-dev: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: #141210;
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .devanagari { font-family: var(--font-dev); }
+
+    /* =========================================================================
+       2. MOBILE PHONE SHELL (480px max-width, centered on desktop)
+       ========================================================================= */
+    .viewport-wrap {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: radial-gradient(circle at top, #272219 0%, #0E0D0B 70%);
+      padding: 0;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 520px) {
+      .viewport-wrap {
+        padding: 18px 12px;
+      }
+      .phone-shell {
+        min-height: calc(100vh - 36px);
+        max-height: 900px;
+        border-radius: 28px;
+        border: 2px solid rgba(201, 162, 77, 0.38);
+      }
+    }
+
+    /* =========================================================================
+       3. SHARED COMPONENTS (Double-line gold cards, buttons, badges, inputs)
+       ========================================================================= */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-bottom: 84px;
+      animation: screenFadeIn 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.no-nav {
+      padding-bottom: 24px;
+    }
+
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pad { padding: 14px 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Thin gold double-line border card inspired by the logo seal */
+    .gold-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid rgba(156, 127, 60, 0.45);
+      box-shadow:
+        inset 0 0 0 3px var(--white),
+        inset 0 0 0 4px rgba(201, 162, 77, 0.35),
+        var(--shadow-sm);
+      padding: 15px;
+    }
+
+    .gold-card.cream {
+      background: var(--cream);
+      box-shadow:
+        inset 0 0 0 3px var(--cream),
+        inset 0 0 0 4px rgba(201, 162, 77, 0.35),
+        var(--shadow-sm);
+    }
+
+    .gold-card.dark {
+      background: linear-gradient(145deg, #161411, #0B0B0B);
+      color: var(--white);
+      border: 1px solid rgba(201, 162, 77, 0.65);
+      box-shadow:
+        inset 0 0 0 3px #12100E,
+        inset 0 0 0 4px rgba(201, 162, 77, 0.30),
+        var(--shadow-md);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: var(--black);
+      box-shadow: 0 3px 10px rgba(156, 127, 60, 0.28);
+    }
+    .btn-black {
+      background: var(--black);
+      color: var(--gold-hi);
+      border: 1px solid rgba(201, 162, 77, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+    }
+    .btn-ghost {
+      background: var(--gold-pale);
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(183, 28, 28, 0.25);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .badge-live {
+      background: linear-gradient(90deg, #9C7F3C, #E5C168, #9C7F3C);
+      background-size: 200% 100%;
+      color: #0B0B0B;
+      animation: goldShimmer 2.4s linear infinite;
+    }
+    @keyframes goldShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .badge-upcoming { background: var(--gold-soft); color: #70551B; }
+    .badge-completed { background: var(--success-bg); color: var(--success); }
+    .badge-cancelled { background: var(--danger-bg); color: var(--danger); }
+    .badge-rescheduled { background: var(--amber-bg); color: var(--amber); }
+
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--black);
+      color: var(--gold-hi);
+      border-color: var(--gold);
+    }
+
+    /* =========================================================================
+       4. TOP HEADER & BOTTOM NAVIGATION
+       ========================================================================= */
+    .topbar {
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(201, 162, 77, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    .greeting-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-hi);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .greeting-sub {
+      font-size: 11px;
+      color: #BEB7A8;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-hi);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .unread-dot-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--black);
+    }
+
+    .role-banner {
+      background: linear-gradient(90deg, #211B10, #12100C);
+      color: var(--gold-hi);
+      padding: 6px 14px;
+      font-size: 11.5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201, 162, 77, 0.35);
+    }
+    .role-banner.visible { display: flex; }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--black);
+      border-top: 1px solid rgba(201, 162, 77, 0.38);
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+    }
+    .bottom-nav.visible { display: grid; }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #8D877B;
+      font-size: 10.5px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-item .nav-ico { font-size: 18px; line-height: 1.1; }
+    .nav-item.active {
+      color: var(--gold-hi);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       5. SCREEN 0: SPLASH & SCREEN 1: LOGIN
+       ========================================================================= */
+    #screen-splash {
+      background: radial-gradient(circle at center, #1F1A10 0%, #0B0B0B 72%);
+      color: var(--white);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px;
+    }
+    .splash-logo-wrap {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      animation: splashIn 1.1s ease-out forwards;
+      box-shadow: 0 0 42px rgba(201, 162, 77, 0.32);
+    }
+    @keyframes splashIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .splash-title {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 1.4px;
+      color: var(--gold-hi);
+    }
+    .splash-tagline {
+      margin-top: 6px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #D9CCA8;
+      text-transform: uppercase;
+    }
+
+    #screen-login {
+      background: linear-gradient(180deg, #0B0B0B 0%, #0B0B0B 215px, var(--cream) 215px, var(--cream) 100%);
+      padding: 28px 18px 32px;
+      justify-content: flex-start;
+    }
+    .login-hero {
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .login-hero img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(201, 162, 77, 0.35);
+    }
+    .login-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--gold-hi);
+      margin-top: 8px;
+    }
+    .login-hero p {
+      font-size: 11.5px;
+      letter-spacing: 1.8px;
+      color: #D6CAA9;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       6. SCREEN 2: HOME
+       ========================================================================= */
+    .ticker-bar {
+      background: #181510;
+      color: var(--gold-soft);
+      border-bottom: 1px solid rgba(201, 162, 77, 0.25);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerScroll 24s linear infinite;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .banner-slide {
+      min-width: 100%;
+      padding: 18px;
+      color: var(--white);
+      background: linear-gradient(135deg, #16130D, #2E2412);
+      border: 1px solid rgba(201, 162, 77, 0.55);
+      border-radius: var(--radius);
+    }
+    .banner-slide.alt1 { background: linear-gradient(135deg, #0E1614, #1B332A); }
+    .banner-slide.alt2 { background: linear-gradient(135deg, #1E1114, #3B1B22); }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #D4C8AE;
+      transition: width 0.2s, background 0.2s;
+    }
+    .carousel-dot.active { width: 18px; background: var(--gold); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .quick-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--charcoal);
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold-pale);
+      border: 1px solid rgba(156, 127, 60, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #EDE5D2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+      border-radius: 999px;
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .rec-mini {
+      min-width: 190px;
+      max-width: 190px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      text-align: left;
+    }
+    .rec-thumb {
+      height: 82px;
+      background: linear-gradient(135deg, #17140E, #463718);
+      color: var(--gold-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 26px;
+    }
+    .rec-dur {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* =========================================================================
+       7. SCREEN 4: WEEKLY SCHEDULE
+       ========================================================================= */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .day-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .day-pill.today {
+      border-color: var(--gold-hi);
+      background: var(--gold-pale);
+    }
+    .day-pill.active {
+      background: var(--black);
+      color: var(--gold-hi);
+      border-color: var(--gold-hi);
+    }
+    .timetable-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .timetable-grid {
+      min-width: 640px;
+      display: grid;
+      grid-template-columns: 74px repeat(7, 1fr);
+      font-size: 11px;
+    }
+    .tt-head {
+      background: var(--black);
+      color: var(--gold-hi);
+      padding: 8px 4px;
+      text-align: center;
+      font-weight: 600;
+      border-right: 1px solid #2A251B;
+    }
+    .tt-time {
+      padding: 10px 6px;
+      font-weight: 600;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .tt-cell {
+      padding: 4px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-height: 54px;
+    }
+    .tt-block {
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* =========================================================================
+       8. SCREEN 5: LIVE CLASS
+       ========================================================================= */
+    .video-stage {
+      background: radial-gradient(circle at center, #2A2213 0%, #0B0B0B 78%);
+      color: var(--white);
+      padding: 14px;
+      position: relative;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .maiya-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      border: 2px solid #FFF2CC;
+      margin: 0 auto 6px;
+    }
+    .stage-overlay {
+      background: rgba(11, 11, 11, 0.94);
+      border: 1.5px solid var(--gold-hi);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 11px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: 2.5px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--black);
+      border-bottom-color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .chat-box {
+      height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--cream);
+    }
+    .chat-msg {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+
+    /* =========================================================================
+       9. SCREEN 6: TEACHER MODE (25-tile student wall) & SCREEN 7: CO-HOST
+       ========================================================================= */
+    .student-wall {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .student-wall.rotating {
+      opacity: 0.25;
+      transform: scale(0.97);
+    }
+    .student-tile {
+      background: #171511;
+      color: var(--white);
+      border: 1px solid rgba(201, 162, 77, 0.4);
+      border-radius: 10px;
+      padding: 7px 3px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .tile-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-hi), #6E5623);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tile-name {
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .tile-city {
+      font-size: 8.5px;
+      color: #C7BEA9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* =========================================================================
+       10. OVERLAYS: NOTIFICATIONS DRAWER, MODALS, FULLSCREEN SHLOKA, TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 11, 11, 0.68);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.center { align-items: center; }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 86%;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 20px;
+      border: 1.5px solid var(--gold);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      animation: screenFadeIn 0.2s ease-out;
+    }
+
+    .toast-host {
+      position: absolute;
+      top: 64px;
+      left: 12px;
+      right: 12px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--gold-hi);
+      border-left: 4px solid var(--gold-hi);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow-md);
+      animation: screenFadeIn 0.22s ease-out;
+    }
+
+    /* Switch toggle */
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      display: inline-block;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #D6CFC0;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--gold); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+  </style>
+</head>
+<body>
+  <div class="viewport-wrap">
+    <div class="phone-shell" id="app-shell">
+
+      <!-- Global Toast Container -->
+      <div class="toast-host" id="toast-host"></div>
+
+      <!-- Persistent Top Bar (hidden on Splash & Login) -->
+      <header class="topbar" id="topbar" style="display:none;">
+        <div class="topbar-left">
+          <button class="logo-btn" id="topbar-logo-btn" title="Tap 5 times for Demo Mode">
+            <img data-logo alt="Nimai Pathshala Logo" />
+          </button>
+          <div style="min-width:0;">
+            <div class="greeting-title" id="topbar-greeting">Hare Krishna, Devotee</div>
+            <div class="greeting-sub" id="topbar-sub">Sutra · Stotra · Shastra</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button class="icon-btn" id="btn-open-notif-panel" aria-label="Notifications">
+            🔔
+            <span class="unread-dot-badge" id="notif-badge" style="display:none;">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Role Banner (shown when Demo Mode switches to Maiya or Co-host) -->
+      <div class="role-banner" id="role-banner">
+        <span id="role-banner-text">Role: Maiya (Teacher)</span>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-gold btn-sm" id="btn-role-screen">Open Panel</button>
+          <button class="btn btn-ghost btn-sm" id="btn-role-demo">Demo</button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           SCREEN 0: SPLASH
+           ===================================================================== -->
+      <section class="screen no-nav active" id="screen-splash">
+        <div class="splash-logo-wrap" id="splash-logo-tap">
+          <img data-logo alt="Nimai Pathshala" style="width:100%;height:100%;border-radius:50%;" />
+        </div>
+        <h1 class="splash-title">NIMAI PATHSHALA</h1>
+        <p class="splash-tagline">Sutra · Stotra · Shastra</p>
+        <p style="margin-top:26px;font-size:12px;color:#A89F8D;">Guided by Smt. Renuka Pundrik Goswami ("Maiya")</p>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 1: LOGIN (Phone + OTP 1234 + Under-18 Parent Consent)
+           ===================================================================== -->
+      <section class="screen no-nav" id="screen-login">
+        <div class="login-hero">
+          <img data-logo alt="Nimai Pathshala" id="login-logo-tap" />
+          <h1>Nimai Pathshala</h1>
+          <p>Sutra · Stotra · Shastra</p>
+        </div>
+
+        <div class="gold-card stack-md" id="login-step-phone">
+          <div>
+            <h2 class="serif" style="font-size:18px;">Namaste &amp; Welcome</h2>
+            <p style="font-size:12.5px;color:var(--muted);">Sign in with your mobile number to join live classes.</p>
+          </div>
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Full Name</label>
+            <input class="input" id="login-name" type="text" placeholder="e.g. Aarav Sharma" value="Aarav Sharma" />
+          </div>
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Mobile Number</label>
+            <div class="row" style="gap:8px;">
+              <span class="input" style="width:64px;text-align:center;background:var(--cream);font-weight:600;">+91</span>
+              <input class="input" id="login-phone" type="tel" maxlength="10" placeholder="9876543210" value="9876543210" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Student Age</label>
+            <input class="input" id="login-age" type="number" min="5" max="99" value="15" />
+            <span style="font-size:11px;color:var(--muted);">Students under 18 require parent/guardian consent.</span>
+          </div>
+          <button class="btn btn-gold btn-block" id="btn-send-otp">Send OTP</button>
+        </div>
+
+        <div class="gold-card stack-md" id="login-step-otp" style="display:none;">
+          <div>
+            <h2 class="serif" style="font-size:18px;">Verify OTP</h2>
+            <p style="font-size:12.5px;color:var(--muted);" id="otp-sent-to">Enter the 4-digit OTP sent to +91 9876543210</p>
+          </div>
+          <input class="input" id="login-otp" type="tel" maxlength="4" placeholder="Enter 4-digit OTP (1234)" style="text-align:center;font-size:20px;letter-spacing:8px;font-weight:700;" />
+          <div class="row-between">
+            <span style="font-size:11.5px;color:var(--gold);font-weight:600;">Demo OTP: 1234</span>
+            <button class="btn btn-ghost btn-sm" id="btn-autofill-otp">Auto-fill 1234</button>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-ghost" id="btn-back-phone" style="flex:1;">Back</button>
+            <button class="btn btn-gold" id="btn-verify-otp" style="flex:2;">Verify &amp; Continue</button>
+          </div>
+        </div>
+
+        <div class="gold-card stack-md" id="login-step-consent" style="display:none;">
+          <div>
+            <span class="badge badge-upcoming">Under 18 Guardian Approval</span>
+            <h2 class="serif" style="font-size:18px;margin-top:6px;">Parent / Guardian Consent</h2>
+            <p style="font-size:12.5px;color:var(--muted);">Since the student is under 18 years of age, please confirm guardian permission to attend live spiritual classes.</p>
+          </div>
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Parent / Guardian Name</label>
+            <input class="input" id="consent-parent-name" type="text" placeholder="e.g. Rajesh Sharma" value="Rajesh Sharma" />
+          </div>
+          <label class="row" style="align-items:flex-start;gap:10px;background:var(--cream);padding:10px;border-radius:10px;border:1px solid var(--border);cursor:pointer;">
+            <input type="checkbox" id="consent-checkbox" style="margin-top:3px;width:18px;height:18px;accent-color:var(--gold);" />
+            <span style="font-size:12px;color:var(--charcoal);">I am the parent/guardian and consent to my child joining Nimai Pathshala live classes, audio/video shloka recitation, and study groups.</span>
+          </label>
+          <button class="btn btn-gold btn-block" id="btn-consent-continue">Enter Nimai Pathshala</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 2: HOME
+           ===================================================================== -->
+      <section class="screen" id="screen-home">
+        <div class="ticker-bar">
+          <div class="ticker-track" id="home-ticker-text"></div>
+        </div>
+
+        <div class="pad stack-md">
+          <!-- Auto-sliding Banner Carousel -->
+          <div>
+            <div class="carousel-wrap">
+              <div class="carousel-track" id="home-carousel-track"></div>
+            </div>
+            <div class="carousel-dots" id="home-carousel-dots"></div>
+          </div>
+
+          <!-- Live Now / Next Class Card -->
+          <div class="gold-card dark stack-sm" id="home-live-card">
+            <div class="row-between">
+              <span class="badge badge-live">● LIVE NOW</span>
+              <span style="font-size:12px;color:#E5D5B0;" id="home-countdown">Starts in 00:00:00</span>
+            </div>
+            <div>
+              <div class="serif" style="font-size:17px;color:var(--gold-hi);" id="home-live-title">Bhagavad Gita Chapter 2 — Sankhya Yoga</div>
+              <div style="font-size:12px;color:#D6CEBC;">with Smt. Renuka Pundrik Goswami ("Maiya")</div>
+            </div>
+            <div class="row" style="gap:8px;margin-top:4px;">
+              <button class="btn btn-gold" style="flex:1;" id="btn-home-join-live">Join Live Class</button>
+              <button class="btn btn-black" id="btn-home-remind">🔔 Remind me</button>
+            </div>
+          </div>
+
+          <!-- Quick Action Icon Row -->
+          <div class="quick-grid">
+            <button class="quick-item" data-nav="schedule"><span class="quick-ico">📅</span>Schedule</button>
+            <button class="quick-item" data-nav="recordings"><span class="quick-ico">🎥</span>Recordings</button>
+            <button class="quick-item" data-nav="notes"><span class="quick-ico">📜</span>Notes</button>
+            <button class="quick-item" data-nav="quiz"><span class="quick-ico">🪔</span>Quiz</button>
+            <button class="quick-item" id="btn-quick-shlokas"><span class="quick-ico">🪷</span>Shlokas</button>
+          </div>
+
+          <!-- My Batches -->
+          <div class="stack-sm">
+            <div class="row-between">
+              <h2 class="section-title">My Batches</h2>
+              <span style="font-size:11.5px;color:var(--gold);font-weight:600;">3 Active</span>
+            </div>
+            <div class="stack-sm" id="home-batches-list"></div>
+          </div>
+
+          <!-- Recent Recordings Horizontal List -->
+          <div class="stack-sm">
+            <div class="row-between">
+              <h2 class="section-title">Recent Recordings</h2>
+              <button style="font-size:12px;color:var(--gold);font-weight:600;" data-nav="recordings">View all →</button>
+            </div>
+            <div class="h-scroll" id="home-recent-recordings"></div>
+          </div>
+
+          <!-- Daily Shloka Card -->
+          <div class="gold-card cream stack-sm" id="home-daily-shloka">
+            <div class="row-between">
+              <span class="badge badge-upcoming">Daily Shloka · BG 2.47</span>
+              <button class="btn btn-ghost btn-sm" id="btn-share-shloka">📤 Share</button>
+            </div>
+            <p class="devanagari" style="font-size:15.5px;font-weight:600;color:var(--charcoal);line-height:1.7;">
+              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br />
+              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+            </p>
+            <p style="font-size:12.5px;color:var(--muted);">
+              You have a right to perform your prescribed duty, but you are not entitled to the fruits of action.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 3: NOTIFICATIONS (Full Page)
+           ===================================================================== -->
+      <section class="screen" id="screen-notifications">
+        <div class="pad stack-md">
+          <div class="row-between">
+            <h2 class="section-title" style="font-size:19px;">Notifications</h2>
+            <button class="btn btn-ghost btn-sm" id="btn-mark-all-read">Mark all as read</button>
+          </div>
+          <div class="h-scroll" id="notif-filter-chips"></div>
+          <div class="stack-md" id="notif-full-list"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 4: WEEKLY SCHEDULE
+           ===================================================================== -->
+      <section class="screen" id="screen-schedule">
+        <div class="pad stack-md">
+          <div class="row-between">
+            <div>
+              <h2 class="section-title" style="font-size:19px;">Weekly Schedule</h2>
+              <p style="font-size:12px;color:var(--muted);">Maiya's live classes (IST)</p>
+            </div>
+            <button class="btn btn-black btn-sm" id="btn-toggle-timetable">Grid View</button>
+          </div>
+
+          <div id="schedule-day-view" class="stack-md">
+            <div class="week-strip" id="schedule-week-strip"></div>
+            <div class="stack-sm" id="schedule-class-list"></div>
+          </div>
+
+          <div id="schedule-grid-view" style="display:none;" class="stack-sm">
+            <p style="font-size:11.5px;color:var(--muted);">Swipe horizontally to view all 7 days →</p>
+            <div class="timetable-scroll" id="schedule-timetable"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 5: LIVE CLASS (Video, LIVE badge, Chat/Notes/Quiz, Raise Hand, Stage)
+           ===================================================================== -->
+      <section class="screen" id="screen-live">
+        <div class="video-stage">
+          <div class="row-between">
+            <span class="badge badge-live">● LIVE</span>
+            <span style="font-size:12px;background:rgba(0,0,0,0.55);padding:3px 9px;border-radius:999px;border:1px solid rgba(201,162,77,0.4);">
+              👁️ <span id="live-viewer-count">4,328</span> watching
+            </span>
+          </div>
+
+          <div style="text-align:center;padding:8px 0;">
+            <div class="maiya-avatar">म</div>
+            <div class="serif" style="font-size:14px;color:var(--gold-hi);">Maiya is teaching</div>
+            <div style="font-size:12px;color:#E5DFD0;" id="live-topic-label">Bhagavad Gita Ch. 2 · Steadiness of Mind (Sthitaprajna)</div>
+          </div>
+
+          <div class="row-between" style="gap:8px;">
+            <button class="btn btn-gold btn-sm" id="btn-raise-hand" style="flex:1;">✋ Raise Hand</button>
+            <button class="btn btn-black btn-sm" id="btn-open-teacher-quick" style="display:none;">👩‍🏫 Wall</button>
+          </div>
+
+          <!-- On-Stage Placeholder -->
+          <div class="stage-overlay stack-sm" id="live-stage-box" style="display:none;">
+            <div class="row-between">
+              <span class="badge badge-live">🎤 YOU'RE ON STAGE</span>
+              <span style="font-size:11px;color:#D6CEBC;">Reciting with Maiya</span>
+            </div>
+            <div style="height:64px;border-radius:10px;background:#1F1B14;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold-hi);">
+              📷 Camera Preview Active (Simulated)
+            </div>
+            <div class="row" style="gap:8px;">
+              <button class="btn btn-ghost btn-sm" id="btn-stage-mute" style="flex:1;">🎙️ Mute</button>
+              <button class="btn btn-danger btn-sm" id="btn-stage-leave" style="flex:1;">Leave Stage</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs: Chat | Notes | Quiz -->
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-live-tab="chat">Chat</button>
+          <button class="tab-btn" data-live-tab="notes">Notes</button>
+          <button class="tab-btn" data-live-tab="quiz">Quiz</button>
+        </div>
+
+        <!-- Chat Tab -->
+        <div id="live-tab-chat" class="stack-sm">
+          <div style="background:var(--gold-soft);padding:7px 12px;font-size:11.5px;border-bottom:1px solid var(--border);color:#5A4312;" id="live-pinned-banner">
+            📌 Pinned: Keep your Bhagavad Gita open to Chapter 2, Verse 47.
+          </div>
+          <div class="chat-box" id="live-chat-messages"></div>
+          <div class="row" style="padding:8px 12px;background:var(--white);border-top:1px solid var(--border);">
+            <input class="input" id="live-chat-input" type="text" placeholder="Write Hare Krishna or ask a question..." style="padding:8px 11px;" />
+            <button class="btn btn-gold btn-sm" id="btn-send-chat">Send</button>
+          </div>
+        </div>
+
+        <!-- Live Notes Tab -->
+        <div id="live-tab-notes" class="pad stack-sm" style="display:none;">
+          <div class="gold-card cream stack-sm">
+            <div class="row-between">
+              <strong class="serif">Live Class Summary</strong>
+              <span class="badge badge-upcoming">Ch. 2</span>
+            </div>
+            <p style="font-size:12.5px;">• <strong>Nishkama Karma</strong>: Perform duty as an offering to Krishna without attachment to results.</p>
+            <p style="font-size:12.5px;">• <strong>Sthitaprajna</strong>: One whose mind remains unshaken in sorrow and unelated in pleasure.</p>
+            <button class="btn btn-outline btn-sm" data-nav="notes">Open Full Notes &amp; Shlokas</button>
+          </div>
+        </div>
+
+        <!-- Live Quiz Tab -->
+        <div id="live-tab-quiz" class="pad stack-sm" style="display:none;">
+          <div class="gold-card stack-sm">
+            <strong class="serif">Quick Live Poll</strong>
+            <p style="font-size:13px;">In BG 2.47, what does "Ma phaleshu kadachana" teach us?</p>
+            <button class="btn btn-ghost btn-block" onclick="showToast('Correct! Focus on duty, not fruits.')">Focus on duty, not the fruits</button>
+            <button class="btn btn-ghost btn-block" onclick="showToast('Try again! Krishna teaches selfless action.')">Avoid all actions completely</button>
+            <button class="btn btn-gold btn-block" data-nav="quiz" style="margin-top:4px;">Open Full 5-Question Quiz →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 6: TEACHER MODE (Maiya's 25-tile Student Wall)
+           ===================================================================== -->
+      <section class="screen" id="screen-teacher">
+        <div class="pad stack-md">
+          <div class="gold-card dark row-between">
+            <div>
+              <div class="serif" style="font-size:16px;color:var(--gold-hi);">Maiya's Student Wall</div>
+              <div style="font-size:11.5px;color:#CFC6B4;">25 students visible · Rotates every 10s</div>
+            </div>
+            <div style="text-align:right;font-size:12px;">
+              <div>👁️ <strong id="teacher-viewers">4,328</strong></div>
+              <div>✋ <strong id="teacher-hands">3</strong> raised</div>
+            </div>
+          </div>
+
+          <div class="row-between">
+            <span style="font-size:12px;color:var(--muted);" id="wall-batch-label">Batch Set #1 of 3</span>
+            <button class="btn btn-outline btn-sm" id="btn-teacher-rotate">🔄 Rotate Now</button>
+          </div>
+
+          <div class="student-wall" id="teacher-student-wall"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 7: CO-HOST PANEL
+           ===================================================================== -->
+      <section class="screen" id="screen-cohost">
+        <div class="pad stack-md">
+          <h2 class="section-title" style="font-size:19px;">Co-host Control Panel</h2>
+
+          <!-- Send Class Announcement -->
+          <div class="gold-card stack-sm">
+            <strong class="serif">Send Class Announcement</strong>
+            <input class="input" id="cohost-announce-input" type="text" placeholder="e.g. Chapter 2 PDF notes uploaded!" />
+            <button class="btn btn-gold btn-block" id="btn-cohost-announce">Broadcast to Ticker, Chat &amp; Alerts</button>
+          </div>
+
+          <!-- Hand-Raise Queue -->
+          <div class="gold-card stack-sm">
+            <div class="row-between">
+              <strong class="serif">Hand-Raise Queue</strong>
+              <button class="btn btn-outline btn-sm" id="btn-cohost-rotate">🔄 Rotate Wall</button>
+            </div>
+            <div class="stack-sm" id="cohost-hand-queue"></div>
+          </div>
+
+          <!-- Chat Moderation -->
+          <div class="gold-card stack-sm">
+            <strong class="serif">Chat Moderation</strong>
+            <div class="stack-sm" id="cohost-chat-mod"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 8: RECORDINGS
+           ===================================================================== -->
+      <section class="screen" id="screen-recordings">
+        <div class="pad stack-md">
+          <h2 class="section-title" style="font-size:19px;">Class Recordings</h2>
+
+          <!-- Active Recording Player (shown when a recording is opened) -->
+          <div class="gold-card dark stack-sm" id="recording-player-card" style="display:none;">
+            <div class="row-between">
+              <span class="badge badge-upcoming" id="rec-player-date">16 Dec</span>
+              <button class="btn btn-ghost btn-sm" id="btn-close-rec-player">✕ Close</button>
+            </div>
+            <div class="serif" style="font-size:16px;color:var(--gold-hi);" id="rec-player-title">Class Title</div>
+            <div style="height:120px;border-radius:12px;background:#1A1610;border:1px solid rgba(201,162,77,0.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+              <button class="btn btn-gold btn-sm" id="btn-rec-playpause">▶ Play</button>
+              <span style="font-size:12px;color:#E2D7BE;" id="rec-player-time">00:00 / 48:20</span>
+            </div>
+            <div class="row-between">
+              <span style="font-size:11.5px;color:#CFC6B4;">Playback Speed:</span>
+              <div class="row" style="gap:5px;" id="rec-speed-btns">
+                <button class="chip active" data-speed="1x">1x</button>
+                <button class="chip" data-speed="1.25x">1.25x</button>
+                <button class="chip" data-speed="1.5x">1.5x</button>
+                <button class="chip" data-speed="2x">2x</button>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);padding:10px;border-radius:10px;font-size:12px;color:#EDE6D6;" id="rec-player-notes"></div>
+          </div>
+
+          <div class="stack-sm" id="recordings-list"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 9: NOTES & SHLOKAS
+           ===================================================================== -->
+      <section class="screen" id="screen-notes">
+        <div class="pad stack-md">
+          <div class="row-between">
+            <h2 class="section-title" style="font-size:19px;">Notes &amp; Shlokas</h2>
+            <button class="btn btn-gold btn-sm" id="btn-download-pdf">📄 Download PDF</button>
+          </div>
+          <div class="stack-md" id="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 10: QUIZ
+           ===================================================================== -->
+      <section class="screen" id="screen-quiz">
+        <div class="pad stack-md" id="quiz-container"></div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 11: PROFILE
+           ===================================================================== -->
+      <section class="screen" id="screen-profile">
+        <div class="pad stack-md">
+          <div class="gold-card dark row-between">
+            <div class="row">
+              <div class="maiya-avatar" style="width:52px;height:52px;font-size:20px;margin:0;" id="profile-avatar">A</div>
+              <div>
+                <div class="serif" style="font-size:17px;color:var(--gold-hi);" id="profile-name">Aarav Sharma</div>
+                <div style="font-size:12px;color:#CFC6B4;" id="profile-meta">Under 18 · English &amp; Hindi</div>
+              </div>
+            </div>
+            <span class="badge badge-upcoming" id="profile-role-badge">Student</span>
+          </div>
+
+          <div class="gold-card stack-sm">
+            <strong class="serif">Language Preference</strong>
+            <div class="row" style="gap:8px;">
+              <button class="chip active" data-lang="English">English</button>
+              <button class="chip" data-lang="Hindi">हिन्दी (Hindi)</button>
+            </div>
+          </div>
+
+          <div class="gold-card stack-sm">
+            <strong class="serif">Enrolled Batches</strong>
+            <div style="font-size:12.5px;color:var(--muted);">• Bhagavad Gita Foundation (Mon/Sun)<br />• Stotra Chanting Circle (Wed)<br />• Bhakti Shastra Sutra (Fri)</div>
+          </div>
+
+          <div class="gold-card stack-sm">
+            <strong class="serif">Notification Settings</strong>
+            <label class="row-between">
+              <span style="font-size:13px;">Class Reminders</span>
+              <span class="switch"><input type="checkbox" checked onchange="showToast('Class reminder setting updated')" /><span class="slider"></span></span>
+            </label>
+            <label class="row-between">
+              <span style="font-size:13px;">Quiz &amp; Notes Alerts</span>
+              <span class="switch"><input type="checkbox" checked onchange="showToast('Quiz alert setting updated')" /><span class="slider"></span></span>
+            </label>
+            <label class="row-between">
+              <span style="font-size:13px;">Maiya's Announcements</span>
+              <span class="switch"><input type="checkbox" checked onchange="showToast('Announcement setting updated')" /><span class="slider"></span></span>
+            </label>
+          </div>
+
+          <button class="btn btn-danger btn-block" id="btn-logout">Logout</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           BOTTOM NAVIGATION
+           ===================================================================== -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-item active" data-nav="home"><span class="nav-ico">🏠</span>Home</button>
+        <button class="nav-item" data-nav="schedule"><span class="nav-ico">📅</span>Schedule</button>
+        <button class="nav-item" data-nav="live"><span class="nav-ico">🪷</span>Live</button>
+        <button class="nav-item" data-nav="notes"><span class="nav-ico">📜</span>Notes</button>
+        <button class="nav-item" data-nav="profile"><span class="nav-ico">👤</span>Profile</button>
+      </nav>
+
+      <!-- =====================================================================
+           MODALS: NOTIFICATION PANEL, STUDENT TILE DETAIL, FULLSCREEN SHLOKA, DEMO MODE
+           ===================================================================== -->
+      <!-- Notifications Slide/Sheet Panel -->
+      <div class="modal-backdrop" id="modal-notif-panel">
+        <div class="modal-sheet stack-sm">
+          <div class="row-between">
+            <strong class="serif" style="font-size:17px;">Notifications</strong>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-ghost btn-sm" id="btn-panel-full-notif">Full Page</button>
+              <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-notif-panel')">✕</button>
+            </div>
+          </div>
+          <div class="stack-sm" id="notif-panel-list"></div>
+        </div>
+      </div>
+
+      <!-- Teacher Student Tile Modal -->
+      <div class="modal-backdrop center" id="modal-student-tile">
+        <div class="modal-sheet stack-md" style="text-align:center;">
+          <div class="maiya-avatar" id="tile-modal-avatar">AS</div>
+          <div>
+            <h3 class="serif" id="tile-modal-name">Student Name</h3>
+            <p style="font-size:12.5px;color:var(--muted);" id="tile-modal-city">City, India</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-student-tile')">Close</button>
+            <button class="btn btn-gold" style="flex:2;" id="btn-ask-recite">🎤 Ask to recite shloka</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fullscreen Shloka Zoom Modal -->
+      <div class="modal-backdrop center" id="modal-shloka-zoom">
+        <div class="modal-sheet gold-card cream stack-md" style="text-align:center;">
+          <div class="row-between">
+            <span class="badge badge-upcoming" id="zoom-shloka-ref">BG 2.47</span>
+            <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-shloka-zoom')">✕</button>
+          </div>
+          <p class="devanagari" id="zoom-shloka-sanskrit" style="font-size:20px;line-height:1.8;font-weight:600;"></p>
+          <p id="zoom-shloka-meaning" style="font-size:13px;color:var(--muted);"></p>
+          <div class="row" style="justify-content:center;gap:10px;">
+            <button class="btn btn-outline btn-sm" id="btn-zoom-out">A-</button>
+            <button class="btn btn-outline btn-sm" id="btn-zoom-reset">Reset</button>
+            <button class="btn btn-outline btn-sm" id="btn-zoom-in">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden Demo Mode Modal (5 taps on logo) -->
+      <div class="modal-backdrop center" id="modal-demo">
+        <div class="modal-sheet stack-md">
+          <div class="row-between">
+            <div>
+              <span class="badge badge-live">DEMO MODE</span>
+              <h3 class="serif" style="margin-top:4px;">Role &amp; Event Controls</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-demo')">✕</button>
+          </div>
+
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Switch Role</label>
+            <div class="row" style="gap:6px;flex-wrap:wrap;">
+              <button class="chip active" data-role="student">Student</button>
+              <button class="chip" data-role="maiya">Maiya (Teacher)</button>
+              <button class="chip" data-role="cohost">Co-host</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <label style="font-size:12px;font-weight:600;">Trigger Live Events</label>
+            <button class="btn btn-gold btn-block" id="demo-pick-stage">🎤 Get picked for stage</button>
+            <button class="btn btn-outline btn-block" id="demo-rotate-wall">🔄 Rotate student wall</button>
+            <button class="btn btn-outline btn-block" id="demo-flood-chat">💬 Flood live chat</button>
+            <button class="btn btn-outline btn-block" id="demo-send-notif">🔔 Send test notification</button>
+            <button class="btn btn-outline btn-block" id="demo-reschedule">⏰ Mark a class as rescheduled</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. LOGO ASSET (Inline SVG circular badge stored once & reused everywhere)
+       ========================================================================= */
+    const LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E5C168"/>
+            <stop offset="50%" stop-color="#C9A24D"/>
+            <stop offset="100%" stop-color="#9C7F3C"/>
+          </linearGradient>
+          <path id="topArc" d="M 38,128 A 90,90 0 1,1 218,128" />
+          <path id="botArc" d="M 218,136 A 90,90 0 1,1 38,136" />
+        </defs>
+        <circle cx="128" cy="128" r="124" fill="#0B0B0B" stroke="url(#g)" stroke-width="6"/>
+        <circle cx="128" cy="128" r="112" fill="none" stroke="url(#g)" stroke-width="2" stroke-opacity="0.85"/>
+        <circle cx="128" cy="128" r="74" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.55"/>
+        <g fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M128 96 C108 88, 86 90, 74 98 L74 152 C88 144, 110 144, 128 154 Z"/>
+          <path d="M128 96 C148 88, 170 90, 182 98 L182 152 C168 144, 146 144, 128 154 Z"/>
+          <path d="M116 78 C122 68, 134 68, 140 78 C134 83, 122 83, 116 78 Z" fill="url(#g)" stroke="none"/>
+        </g>
+        <text fill="url(#g)" font-family="Georgia, serif" font-size="20" font-weight="bold" letter-spacing="3.2">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">NIMAI PATHSHALA</textPath>
+        </text>
+        <text fill="#D9CCA8" font-family="Georgia, serif" font-size="11.5" letter-spacing="2">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">SUTRA · STOTRA · SHASTRA</textPath>
+        </text>
+      </svg>
+    `.trim();
+    const LOGO_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(LOGO_SVG);
+
+    /* =========================================================================
+       2. MOCK DATA (All data in one place, no backend, no localStorage)
+       ========================================================================= */
+    const BANNERS = [
+      { cls: '', tag: 'NEW BATCH', title: 'Bhagavad Gita Chapter 2', sub: 'Deep dive into Sankhya Yoga with Maiya · Live at 5 PM' },
+      { cls: 'alt1', tag: 'STOTRA CIRCLE', title: 'Madhurashtakam & Damodarashtakam', sub: 'Wednesday pronunciation & bhava practice for all ages' },
+      { cls: 'alt2', tag: 'QUIZ LIVE', title: 'Weekly Gita Mastery Quiz', sub: 'Test your knowledge & climb the Pathshala leaderboard' }
+    ];
+
+    const BATCHES = [
+      { name: 'Bhagavad Gita Foundation', schedule: 'Mon & Sun · 5:00 PM', progress: 68, badge: 'English & Hindi' },
+      { name: 'Stotra Chanting Circle', schedule: 'Wed · 5:00 PM', progress: 82, badge: 'All Ages' },
+      { name: 'Bhakti Shastra Sutra', schedule: 'Fri · 5:00 PM', progress: 45, badge: 'Intermediate' }
+    ];
+
+    // Easy-to-edit weekly schedule object (Maiya teaches Mon, Wed, Fri, Sun)
+    const SCHEDULE_DATA = [
+      { id: 's1', dayIdx: 0, day: 'Mon', date: '15 Dec', title: 'Bhagavad Gita (English)', topic: 'Ch. 2 · Sankhya Yoga', time: '5:00 PM', end: '8:00 PM', duration: '3 hrs', mode: 'App Live', status: 'Completed', remind: true },
+      { id: 's2', dayIdx: 2, day: 'Wed', date: '17 Dec', title: 'Stotra Chanting', topic: 'Shri Madhurashtakam', time: '5:00 PM', end: '6:30 PM', duration: '1.5 hrs', mode: 'App Live', status: 'Completed', remind: false },
+      { id: 's3', dayIdx: 4, day: 'Fri', date: '19 Dec', title: 'Shastra & Bhakti Sutra', topic: 'Narada Bhakti Sutra 1–10', time: '5:00 PM', end: '6:30 PM', duration: '1.5 hrs', mode: 'App Live', status: 'Live', remind: true },
+      { id: 's4', dayIdx: 6, day: 'Sun', date: '21 Dec', title: 'Bhagavad Gita (Hindi)', topic: 'Ch. 2 · Sthitaprajna Lakshan', time: '5:00 PM', end: '8:00 PM', duration: '3 hrs', mode: 'YouTube', status: 'Upcoming', remind: true },
+      { id: 's5', dayIdx: 1, day: 'Tue', date: '16 Dec', title: 'Kids Shloka Revision', topic: 'Co-host Practice Session', time: '6:00 PM', end: '6:45 PM', duration: '45 min', mode: 'App Live', status: 'Cancelled', remind: false }
+    ];
+
+    const RECORDINGS_DATA = [
+      { id: 'r1', title: 'BG Ch. 2: Sankhya Yoga Part 1', date: '15 Dec', duration: '2h 48m', watched: true, notes: 'Covered verses 2.11 to 2.30 on the eternal nature of the soul (Atman).' },
+      { id: 'r2', title: 'Shri Madhurashtakam Bhava & Meter', date: '17 Dec', duration: '1h 24m', watched: true, notes: 'Line-by-line chanting with Sanskrit Sandhi breakdown.' },
+      { id: 'r3', title: 'Gita Ch. 1: Arjuna Vishada Yoga', date: '14 Dec', duration: '2h 55m', watched: false, notes: 'Understanding Arjuna’s dilemma on the battlefield of Kurukshetra.' }
+    ];
+
+    const NOTES_DATA = [
+      {
+        id: 'n1',
+        classTitle: 'Bhagavad Gita Ch. 2 · Karma & Detachment',
+        recId: 'r1',
+        timestamp: '12:30',
+        summary: 'Maiya explained why Krishna instructs Arjuna to act without anxiety for outcomes.',
+        shlokaRef: 'BG 2.47',
+        sanskrit: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥',
+        meaning: 'You have a right to perform your prescribed duty, but you are not entitled to the fruits of action.'
+      },
+      {
+        id: 'n2',
+        classTitle: 'Stotra Circle · Shri Madhurashtakam',
+        recId: 'r2',
+        timestamp: '24:15',
+        summary: 'Every feature, word, and pastime of Shri Krishna is sweet (Madhuram).',
+        shlokaRef: 'Madhurashtakam 1',
+        sanskrit: 'अधरं मधुरं वदनं मधुरं नयनं मधुरं हसितं मधुरम् ।\nहृदयं मधुरं गमनं मधुरं मधुराधिपतेरखिलं मधुरम् ॥',
+        meaning: 'His lips are sweet, His face is sweet, His eyes and smile are sweet; everything about the Lord of Sweetness is sweet.'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: 'Where was the Bhagavad Gita spoken by Lord Krishna to Arjuna?', opts: ['Vrindavan', 'Kurukshetra', 'Dwarka', 'Mathura'], ans: 1, exp: 'It was spoken on the battlefield of Kurukshetra.' },
+      { q: 'How many chapters are in the Bhagavad Gita?', opts: ['12', '16', '18', '24'], ans: 2, exp: 'The Bhagavad Gita consists of 18 chapters and 700 verses.' },
+      { q: 'What is Chapter 2 of the Bhagavad Gita called?', opts: ['Sankhya Yoga', 'Karma Yoga', 'Bhakti Yoga', 'Dhyana Yoga'], ans: 0, exp: 'Chapter 2 is Sankhya Yoga (Contents of the Gita Summarized).' },
+      { q: 'Who narrated the Gita to King Dhritarashtra?', opts: ['Vidura', 'Sanjaya', 'Bhishma', 'Drona'], ans: 1, exp: 'Sanjaya narrated the dialogue using divine vision.' },
+      { q: 'In BG 2.47, what should never be our motive?', opts: ['Performing duty', 'Fruits of action', 'Helping others', 'Chanting'], ans: 1, exp: 'Ma karma-phala-hetur bhuh — never be motivated by the fruits of action.' }
+    ];
+
+    const LEADERBOARD = [
+      { name: 'Ananya Verma', city: 'Jaipur', score: '5/5 · 12d streak' },
+      { name: 'Rohan Kulkarni', city: 'Pune', score: '5/5 · 9d streak' },
+      { name: 'Meera Iyer', city: 'Chennai', score: '4/5 · 7d streak' }
+    ];
+
+    const INITIAL_NOTIFICATIONS = [
+      { id: 'nt1', group: 'Today', type: 'Classes', icon: '🪷', title: 'Live Class Starting', text: 'Maiya is live now with Bhakti Shastra Sutra.', time: '5m ago', unread: true, target: 'live' },
+      { id: 'nt2', group: 'Today', type: 'Quizzes', icon: '🪔', title: 'Gita Chapter 2 Quiz Live', text: '5 new questions added. Keep your streak alive!', time: '1h ago', unread: true, target: 'quiz' },
+      { id: 'nt3', group: 'Today', type: 'Announcements', icon: '📜', title: 'New Notes Uploaded', text: 'Shloka cards for Madhurashtakam are ready.', time: '3h ago', unread: false, target: 'notes' },
+      { id: 'nt4', group: 'Earlier', type: 'Classes', icon: '🎥', title: 'Recording Available', text: 'BG Ch. 2 Sankhya Yoga Part 1 is ready to watch.', time: '1d ago', unread: false, target: 'recordings' },
+      { id: 'nt5', group: 'Earlier', type: 'Announcements', icon: '⏰', title: 'Schedule Update', text: 'Tuesday Kids Revision was cancelled for Ekadashi.', time: '2d ago', unread: false, target: 'schedule' }
+    ];
+
+    const STUDENT_POOL = [
+      ['Aarav', 'Delhi'], ['Diya', 'Jaipur'], ['Vivaan', 'Mumbai'], ['Ananya', 'Pune'], ['Kabir', 'Lucknow'],
+      ['Meera', 'Chennai'], ['Rohan', 'Ahmedabad'], ['Saanvi', 'Kolkata'], ['Ishaan', 'Surat'], ['Kavya', 'Bengaluru'],
+      ['Arjun', 'Bhopal'], ['Nitya', 'Indore'], ['Krishna', 'Mathura'], ['Radha', 'Vrindavan'], ['Aditya', 'Patna'],
+      ['Prisha', 'Nagpur'], ['Dev', 'Chandigarh'], ['Tara', 'Kochi'], ['Reyansh', 'Vadodara'], ['Ira', 'Kanpur'],
+      ['Yash', 'Varanasi'], ['Myra', 'Udaipur'], ['Sai', 'Hyderabad'], ['Neha', 'Nashik'], ['Om', 'Rishikesh'],
+      ['Gauri', 'Haridwar'], ['Vihaan', 'Noida'], ['Riya', 'Gurgaon'], ['Karan', 'Agra'], ['Siya', 'Jodhpur'],
+      ['Pranav', 'Mysuru'], ['Aditi', 'Coimbatore'], ['Nikhil', 'Raipur'], ['Pooja', 'Ranchi'], ['Harsh', 'Guwahati']
+    ];
+
+    /* =========================================================================
+       3. IN-MEMORY STATE (No localStorage)
+       ========================================================================= */
+    const state = {
+      user: { name: 'Aarav Sharma', phone: '9876543210', age: 15, language: 'English' },
+      role: 'student', // 'student' | 'maiya' | 'cohost'
+      currentScreen: 'splash',
+      tickerItems: [
+        "Today's class starts at 5:00 PM IST",
+        "Gita Chapter 2 quiz is live",
+        "Tap the logo 5 times anytime for Demo Mode"
+      ],
+      bannerIdx: 0,
+      selectedDayIdx: 4, // Friday
+      timetableView: false,
+      notifications: INITIAL_NOTIFICATIONS.map(n => ({ ...n })),
+      notifFilter: 'All',
+      liveViewers: 4328,
+      handRaised: false,
+      queuePos: 3,
+      onStage: false,
+      stageMuted: false,
+      chatMessages: [
+        { user: 'Ananya (Jaipur)', text: 'Hare Krishna Maiya! Dandavat Pranam 🙏' },
+        { user: 'Rohan (Pune)', text: 'Crystal clear audio on my phone today.' },
+        { user: 'Meera (Chennai)', text: 'Ready with Gita Chapter 2!' }
+      ],
+      mutedUsers: new Set(),
+      handQueue: [
+        { id: 'hq1', name: 'Ananya Verma', city: 'Jaipur' },
+        { id: 'hq2', name: 'Rohan Kulkarni', city: 'Pune' },
+        { id: 'hq3', name: 'Meera Iyer', city: 'Chennai' }
+      ],
+      wallSetIdx: 0,
+      wallRotating: false,
+      quizIdx: 0,
+      quizScore: 0,
+      quizStreak: 4,
+      quizTimer: 20,
+      quizAnswered: false,
+      shlokaFontSize: 20,
+      logoTapCount: 0,
+      logoTapTimer: null
+    };
+
+    /* =========================================================================
+       4. HELPERS: NAVIGATION, TOASTS, MODALS, LOGO INJECTION
+       ========================================================================= */
+    function initLogos() {
+      document.querySelectorAll('img[data-logo]').forEach(img => {
+        img.src = LOGO_DATA_URI;
+      });
+    }
+
+    function navigate(screenId) {
+      state.currentScreen = screenId;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+
+      const isAuth = screenId === 'splash' || screenId === 'login';
+      document.getElementById('topbar').style.display = isAuth ? 'none' : 'flex';
+      document.getElementById('bottom-nav').classList.toggle('visible', !isAuth);
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === screenId);
+      });
+
+      if (screenId === 'quiz') renderQuiz();
+      if (screenId === 'notifications') renderNotifications();
+      if (screenId === 'teacher') renderTeacherWall();
+      if (screenId === 'cohost') renderCohostPanel();
+    }
+
+    function showToast(msg) {
+      const host = document.getElementById('toast-host');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function registerLogoTap() {
+      state.logoTapCount++;
+      clearTimeout(state.logoTapTimer);
+      state.logoTapTimer = setTimeout(() => { state.logoTapCount = 0; }, 1600);
+      if (state.logoTapCount >= 5) {
+        state.logoTapCount = 0;
+        openModal('modal-demo');
+      }
+    }
+
+    /* =========================================================================
+       5. SPLASH & LOGIN FLOW
+       ========================================================================= */
+    function initAuth() {
+      setTimeout(() => {
+        if (state.currentScreen === 'splash') navigate('login');
+      }, 1700);
+
+      document.getElementById('screen-splash').addEventListener('click', () => navigate('login'));
+      document.getElementById('topbar-logo-btn').addEventListener('click', registerLogoTap);
+      document.getElementById('login-logo-tap').addEventListener('click', registerLogoTap);
+
+      document.getElementById('btn-send-otp').addEventListener('click', () => {
+        const name = document.getElementById('login-name').value.trim() || 'Devotee';
+        const phone = document.getElementById('login-phone').value.trim() || '9876543210';
+        const age = parseInt(document.getElementById('login-age').value, 10) || 18;
+        state.user.name = name;
+        state.user.phone = phone;
+        state.user.age = age;
+        document.getElementById('otp-sent-to').textContent = `Enter the 4-digit OTP sent to +91 ${phone}`;
+        document.getElementById('login-step-phone').style.display = 'none';
+        document.getElementById('login-step-otp').style.display = 'flex';
+      });
+
+      document.getElementById('btn-autofill-otp').addEventListener('click', () => {
+        document.getElementById('login-otp').value = '1234';
+      });
+
+      document.getElementById('btn-back-phone').addEventListener('click', () => {
+        document.getElementById('login-step-otp').style.display = 'none';
+        document.getElementById('login-step-phone').style.display = 'flex';
+      });
+
+      document.getElementById('btn-verify-otp').addEventListener('click', () => {
+        const otp = document.getElementById('login-otp').value.trim();
+        if (otp !== '1234') {
+          showToast('Invalid OTP. Please use demo OTP: 1234');
+          return;
+        }
+        if (state.user.age < 18) {
+          document.getElementById('login-step-otp').style.display = 'none';
+          document.getElementById('login-step-consent').style.display = 'flex';
+        } else {
+          completeLogin();
+        }
+      });
+
+      document.getElementById('btn-consent-continue').addEventListener('click', () => {
+        if (!document.getElementById('consent-checkbox').checked) {
+          showToast('Please check the parent/guardian consent box.');
+          return;
+        }
+        completeLogin();
+      });
+    }
+
+    function completeLogin() {
+      const first = state.user.name.split(' ')[0];
+      document.getElementById('topbar-greeting').textContent = `Hare Krishna, ${first}`;
+      document.getElementById('profile-name').textContent = state.user.name;
+      document.getElementById('profile-avatar').textContent = first.charAt(0).toUpperCase();
+      document.getElementById('profile-meta').textContent = `${state.user.age < 18 ? 'Under 18 (Guardian Approved)' : 'Adult'} · ${state.user.language}`;
+      navigate('home');
+      showToast(`Welcome to Nimai Pathshala, ${first}!`);
+    }
+
+    /* =========================================================================
+       6. HOME SCREEN
+       ========================================================================= */
+    function renderHome() {
+      // Ticker
+      document.getElementById('home-ticker-text').textContent = state.tickerItems.join('   ✦   ');
+
+      // Carousel
+      const track = document.getElementById('home-carousel-track');
+      const dots = document.getElementById('home-carousel-dots');
+      track.innerHTML = BANNERS.map(b => `
+        <div class="banner-slide ${b.cls}">
+          <span class="badge badge-live">${b.tag}</span>
+          <h3 class="serif" style="font-size:17px;color:var(--gold-hi);margin-top:8px;">${b.title}</h3>
+          <p style="font-size:12px;color:#E2D7BE;margin-top:4px;">${b.sub}</p>
+        </div>
+      `).join('');
+      dots.innerHTML = BANNERS.map((_, i) => `<button class="carousel-dot ${i === state.bannerIdx ? 'active' : ''}" data-dot="${i}"></button>`).join('');
+      dots.querySelectorAll('.carousel-dot').forEach(d => {
+        d.addEventListener('click', () => {
+          state.bannerIdx = Number(d.dataset.dot);
+          updateCarousel();
+        });
+      });
+
+      // Batches
+      document.getElementById('home-batches-list').innerHTML = BATCHES.map(b => `
+        <div class="gold-card stack-sm">
+          <div class="row-between">
+            <strong style="font-size:13.5px;">${b.name}</strong>
+            <span class="badge badge-upcoming">${b.badge}</span>
+          </div>
+          <div class="row-between" style="font-size:11.5px;color:var(--muted);">
+            <span>${b.schedule}</span>
+            <span>${b.progress}% complete</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${b.progress}%;"></div></div>
+        </div>
+      `).join('');
+
+      // Recent Recordings
+      document.getElementById('home-recent-recordings').innerHTML = RECORDINGS_DATA.map(r => `
+        <button class="rec-mini" onclick="openRecording('${r.id}')">
+          <div class="rec-thumb">▶<span class="rec-dur">${r.duration}</span></div>
+          <div style="padding:9px;">
+            <div style="font-size:12px;font-weight:600;color:var(--charcoal);">${r.title}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${r.date} ${r.watched ? '· ✓ Watched' : ''}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function updateCarousel() {
+      document.getElementById('home-carousel-track').style.transform = `translateX(-${state.bannerIdx * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === state.bannerIdx));
+    }
+
+    /* =========================================================================
+       7. NOTIFICATIONS (Panel + Full Page + 30s Toast)
+       ========================================================================= */
+    function updateNotifBadge() {
+      const count = state.notifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notif-badge');
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+
+    function renderNotifications() {
+      updateNotifBadge();
+      const filters = ['All', 'Classes', 'Quizzes', 'Announcements'];
+      document.getElementById('notif-filter-chips').innerHTML = filters.map(f =>
+        `<button class="chip ${state.notifFilter === f ? 'active' : ''}" onclick="setNotifFilter('${f}')">${f}</button>`
+      ).join('');
+
+      const list = state.notifications.filter(n => state.notifFilter === 'All' || n.type === state.notifFilter);
+      const htmlFor = (items) => items.map(n => `
+        <button class="gold-card row-between" style="text-align:left;width:100%;" onclick="tapNotification('${n.id}')">
+          <div class="row" style="align-items:flex-start;">
+            <span style="font-size:20px;">${n.icon}</span>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--charcoal);">${n.title}</div>
+              <div style="font-size:12px;color:var(--muted);">${n.text}</div>
+              <div style="font-size:10.5px;color:var(--gold);margin-top:2px;">${n.time}</div>
+            </div>
+          </div>
+          ${n.unread ? '<span style="width:9px;height:9px;border-radius:50%;background:#DC2626;flex-shrink:0;"></span>' : ''}
+        </button>
+      `).join('');
+
+      const today = list.filter(n => n.group === 'Today');
+      const earlier = list.filter(n => n.group === 'Earlier');
+      document.getElementById('notif-full-list').innerHTML =
+        (today.length ? `<div class="stack-sm"><strong style="font-size:12px;color:var(--muted);">TODAY</strong>${htmlFor(today)}</div>` : '') +
+        (earlier.length ? `<div class="stack-sm"><strong style="font-size:12px;color:var(--muted);">EARLIER</strong>${htmlFor(earlier)}</div>` : '');
+
+      document.getElementById('notif-panel-list').innerHTML = htmlFor(state.notifications.slice(0, 4));
+    }
+
+    window.setNotifFilter = (f) => { state.notifFilter = f; renderNotifications(); };
+    window.tapNotification = (id) => {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) {
+        n.unread = false;
+        closeModal('modal-notif-panel');
+        renderNotifications();
+        if (n.target) navigate(n.target);
+      }
+    };
+
+    function addNotification(title, text, type = 'Announcements', target = 'home', icon = '🔔') {
+      state.notifications.unshift({
+        id: 'nt-' + Date.now(),
+        group: 'Today',
+        type,
+        icon,
+        title,
+        text,
+        time: 'Just now',
+        unread: true,
+        target
+      });
+      renderNotifications();
+      showToast(`${icon} ${title}: ${text}`);
+    }
+
+    /* =========================================================================
+       8. WEEKLY SCHEDULE
+       ========================================================================= */
+    function renderSchedule() {
+      const days = [
+        { lbl: 'Mon', dt: '15' }, { lbl: 'Tue', dt: '16' }, { lbl: 'Wed', dt: '17' },
+        { lbl: 'Thu', dt: '18' }, { lbl: 'Fri', dt: '19', today: true }, { lbl: 'Sat', dt: '20' }, { lbl: 'Sun', dt: '21' }
+      ];
+
+      document.getElementById('schedule-week-strip').innerHTML = days.map((d, i) => `
+        <button class="day-pill ${d.today ? 'today' : ''} ${state.selectedDayIdx === i ? 'active' : ''}" onclick="selectScheduleDay(${i})">
+          <div style="font-size:10px;opacity:0.8;">${d.lbl}</div>
+          <div style="font-size:14px;font-weight:700;">${d.dt}</div>
+        </button>
+      `).join('');
+
+      const dayClasses = SCHEDULE_DATA.filter(c => c.dayIdx === state.selectedDayIdx);
+      const badgeCls = s => ({
+        Live: 'badge-live', Upcoming: 'badge-upcoming', Completed: 'badge-completed',
+        Cancelled: 'badge-cancelled', Rescheduled: 'badge-rescheduled'
+      }[s] || 'badge-upcoming');
+
+      document.getElementById('schedule-class-list').innerHTML = dayClasses.length ? dayClasses.map(c => `
+        <div class="gold-card stack-sm">
+          <div class="row-between">
+            <span class="badge ${badgeCls(c.status)}">${c.status}</span>
+            <span style="font-size:11.5px;color:var(--muted);">${c.mode} · ${c.duration}</span>
+          </div>
+          <div>
+            <div class="serif" style="font-size:15.5px;font-weight:700;">${c.title}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${c.topic}</div>
+          </div>
+          ${c.oldTime ? `<div class="badge badge-rescheduled" style="width:fit-content;">⏰ Old: ${c.oldTime} → New: ${c.time}</div>` : ''}
+          <div class="row-between">
+            <span style="font-size:12.5px;font-weight:600;">🕒 ${c.time} – ${c.end}</span>
+            <button class="btn btn-ghost btn-sm" onclick="toggleScheduleRemind('${c.id}')">${c.remind ? '🔔 Reminded' : '🔕 Remind me'}</button>
+          </div>
+        </div>
+      `).join('') : `<div class="gold-card cream" style="text-align:center;color:var(--muted);">No live class scheduled on this day. Review recordings or shlokas!</div>`;
+
+      // Full Weekly Timetable Grid
+      const slots = ['5:00 PM', '6:00 PM', '7:00 PM'];
+      let gridHtml = `<div class="timetable-grid"><div class="tt-head">Time</div>` +
+        days.map(d => `<div class="tt-head">${d.lbl} ${d.dt}</div>`).join('');
+      slots.forEach((slot, sIdx) => {
+        gridHtml += `<div class="tt-time">${slot}</div>`;
+        days.forEach((_, dIdx) => {
+          const match = SCHEDULE_DATA.find(c => c.dayIdx === dIdx && (sIdx === 0 || (c.duration === '3 hrs' && sIdx <= 2)));
+          gridHtml += `<div class="tt-cell">${match && sIdx === 0 ? `<div class="tt-block" style="background:var(--gold-soft);border:1px solid var(--gold);color:var(--charcoal);">${match.title}<br/><span style="font-weight:400;">${match.time}</span></div>` : ''}</div>`;
+        });
+      });
+      gridHtml += `</div>`;
+      document.getElementById('schedule-timetable').innerHTML = gridHtml;
+    }
+
+    window.selectScheduleDay = (i) => { state.selectedDayIdx = i; renderSchedule(); };
+    window.toggleScheduleRemind = (id) => {
+      const c = SCHEDULE_DATA.find(x => x.id === id);
+      if (c) { c.remind = !c.remind; renderSchedule(); showToast(c.remind ? 'Class reminder enabled' : 'Reminder turned off'); }
+    };
+
+    /* =========================================================================
+       9. LIVE CLASS (Chat, Raise Hand, On Stage)
+       ========================================================================= */
+    function renderChat() {
+      const box = document.getElementById('live-chat-messages');
+      box.innerHTML = state.chatMessages
+        .filter(m => !state.mutedUsers.has(m.user))
+        .map(m => `<div class="chat-msg"><strong>${m.user}:</strong> ${m.text}</div>`)
+        .join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function putUserOnStage() {
+      state.onStage = true;
+      state.handRaised = false;
+      document.getElementById('live-stage-box').style.display = 'flex';
+      document.getElementById('btn-raise-hand').textContent = '🎤 On Stage';
+      showToast("You're on stage with Maiya!");
+    }
+
+    /* =========================================================================
+       10. TEACHER MODE (25-tile Student Wall) & CO-HOST PANEL
+       ========================================================================= */
+    function renderTeacherWall() {
+      const wall = document.getElementById('teacher-student-wall');
+      const start = (state.wallSetIdx * 7) % STUDENT_POOL.length;
+      const items = [];
+      for (let i = 0; i < 25; i++) {
+        items.push(STUDENT_POOL[(start + i) % STUDENT_POOL.length]);
+      }
+      document.getElementById('wall-batch-label').textContent = `Batch Set #${(state.wallSetIdx % 3) + 1} of 3`;
+      document.getElementById('teacher-viewers').textContent = state.liveViewers.toLocaleString();
+      document.getElementById('teacher-hands').textContent = state.handQueue.length;
+
+      wall.innerHTML = items.map(([name, city]) => `
+        <button class="student-tile" onclick="openStudentTile('${name}','${city}')">
+          <div class="tile-avatar">${name.slice(0, 2).toUpperCase()}</div>
+          <div class="tile-name">${name}</div>
+          <div class="tile-city">${city}</div>
+        </button>
+      `).join('');
+    }
+
+    function rotateStudentWall() {
+      const wall = document.getElementById('teacher-student-wall');
+      wall.classList.add('rotating');
+      setTimeout(() => {
+        state.wallSetIdx++;
+        renderTeacherWall();
+        wall.classList.remove('rotating');
+      }, 320);
+    }
+
+    window.openStudentTile = (name, city) => {
+      document.getElementById('tile-modal-avatar').textContent = name.slice(0, 2).toUpperCase();
+      document.getElementById('tile-modal-name').textContent = name;
+      document.getElementById('tile-modal-city').textContent = `${city}, India`;
+      document.getElementById('btn-ask-recite').onclick = () => {
+        closeModal('modal-student-tile');
+        showToast(`Invited ${name} from ${city} to recite shloka!`);
+      };
+      openModal('modal-student-tile');
+    };
+
+    function renderCohostPanel() {
+      document.getElementById('cohost-hand-queue').innerHTML = state.handQueue.length ? state.handQueue.map(h => `
+        <div class="row-between" style="padding:8px;background:var(--cream);border-radius:10px;border:1px solid var(--border);">
+          <div><strong style="font-size:13px;">${h.name}</strong><div style="font-size:11px;color:var(--muted);">${h.city}</div></div>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-gold btn-sm" onclick="bringOnStage('${h.id}')">Bring on stage</button>
+          </div>
+        </div>
+      `).join('') : '<p style="font-size:12px;color:var(--muted);">No hands raised right now.</p>';
+
+      const users = [...new Set(state.chatMessages.map(m => m.user))].slice(0, 5);
+      document.getElementById('cohost-chat-mod').innerHTML = users.map(u => `
+        <div class="row-between" style="padding:7px 9px;background:var(--cream);border-radius:10px;border:1px solid var(--border);">
+          <span style="font-size:12.5px;font-weight:500;">${u} ${state.mutedUsers.has(u) ? '(Muted)' : ''}</span>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-ghost btn-sm" onclick="toggleMuteUser('${u.replace(/'/g, "\\'")}')">${state.mutedUsers.has(u) ? 'Unmute' : 'Mute'}</button>
+            <button class="btn btn-danger btn-sm" onclick="removeChatUser('${u.replace(/'/g, "\\'")}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.bringOnStage = (id) => {
+      const idx = state.handQueue.findIndex(x => x.id === id);
+      if (idx > -1) {
+        const [person] = state.handQueue.splice(idx, 1);
+        renderCohostPanel();
+        showToast(`${person.name} brought on stage!`);
+      }
+    };
+    window.toggleMuteUser = (u) => {
+      if (state.mutedUsers.has(u)) state.mutedUsers.delete(u); else state.mutedUsers.add(u);
+      renderChat(); renderCohostPanel();
+    };
+    window.removeChatUser = (u) => {
+      state.chatMessages = state.chatMessages.filter(m => m.user !== u);
+      renderChat(); renderCohostPanel();
+      showToast(`Removed messages from ${u}`);
+    };
+
+    /* =========================================================================
+       11. RECORDINGS, NOTES & QUIZ
+       ========================================================================= */
+    function renderRecordings() {
+      document.getElementById('recordings-list').innerHTML = RECORDINGS_DATA.map(r => `
+        <button class="gold-card row-between" style="text-align:left;width:100%;" onclick="openRecording('${r.id}')">
+          <div class="row">
+            <div style="width:54px;height:44px;border-radius:10px;background:linear-gradient(135deg,#17140E,#463718);color:var(--gold-hi);display:flex;align-items:center;justify-content:center;font-size:18px;">▶</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:600;">${r.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${r.date} · ${r.duration}</div>
+            </div>
+          </div>
+          ${r.watched ? '<span class="badge badge-completed">✓ Watched</span>' : '<span class="badge badge-upcoming">New</span>'}
+        </button>
+      `).join('');
+    }
+
+    window.openRecording = (id, jumpTs) => {
+      const r = RECORDINGS_DATA.find(x => x.id === id);
+      if (!r) return;
+      navigate('recordings');
+      document.getElementById('recording-player-card').style.display = 'flex';
+      document.getElementById('rec-player-title').textContent = r.title;
+      document.getElementById('rec-player-date').textContent = r.date;
+      document.getElementById('rec-player-notes').textContent = 'Notes: ' + r.notes;
+      document.getElementById('rec-player-time').textContent = `${jumpTs || '00:00'} / ${r.duration}`;
+      if (jumpTs) showToast(`Jumped to ${jumpTs} in recording`);
+    };
+
+    function renderNotes() {
+      document.getElementById('notes-list').innerHTML = NOTES_DATA.map(n => `
+        <div class="gold-card stack-sm">
+          <div class="row-between">
+            <strong class="serif" style="font-size:15px;">${n.classTitle}</strong>
+            <button class="chip active" onclick="openRecording('${n.recId}','${n.timestamp}')">▶ ${n.timestamp}</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);">${n.summary}</p>
+          <button class="gold-card cream stack-sm" style="text-align:center;width:100%;" onclick="openShlokaZoom('${n.id}')">
+            <span class="badge badge-upcoming" style="margin:0 auto;">${n.shlokaRef} · Tap to Zoom</span>
+            <p class="devanagari" style="font-size:15px;font-weight:600;line-height:1.7;white-space:pre-line;">${n.sanskrit}</p>
+            <p style="font-size:12px;color:var(--muted);">${n.meaning}</p>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.openShlokaZoom = (id) => {
+      const n = NOTES_DATA.find(x => x.id === id);
+      if (!n) return;
+      state.shlokaFontSize = 20;
+      document.getElementById('zoom-shloka-ref').textContent = n.shlokaRef;
+      const sk = document.getElementById('zoom-shloka-sanskrit');
+      sk.textContent = n.sanskrit;
+      sk.style.fontSize = state.shlokaFontSize + 'px';
+      document.getElementById('zoom-shloka-meaning').textContent = n.meaning;
+      openModal('modal-shloka-zoom');
+    };
+
+    let quizInterval = null;
+    function renderQuiz() {
+      clearInterval(quizInterval);
+      const host = document.getElementById('quiz-container');
+      if (state.quizIdx >= QUIZ_QUESTIONS.length) {
+        host.innerHTML = `
+          <div class="gold-card dark stack-md" style="text-align:center;">
+            <span class="badge badge-live" style="margin:0 auto;">QUIZ COMPLETE</span>
+            <h2 class="serif" style="color:var(--gold-hi);font-size:24px;">Score: ${state.quizScore} / ${QUIZ_QUESTIONS.length}</h2>
+            <p style="font-size:13px;color:#E2D7BE;">🔥 Current Streak: ${state.quizStreak} days</p>
+            <button class="btn btn-gold" onclick="restartQuiz()">Play Again</button>
+          </div>
+          <div class="gold-card stack-sm">
+            <strong class="serif">Pathshala Leaderboard</strong>
+            ${LEADERBOARD.map((l, i) => `<div class="row-between" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);"><span>#${i + 1} ${l.name} (${l.city})</span><strong>${l.score}</strong></div>`).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[state.quizIdx];
+      state.quizTimer = 20;
+      state.quizAnswered = false;
+
+      host.innerHTML = `
+        <div class="row-between">
+          <h2 class="section-title" style="font-size:19px;">Gita Quiz (${state.quizIdx + 1}/${QUIZ_QUESTIONS.length})</h2>
+          <span class="badge badge-upcoming">⏱️ <span id="quiz-timer-val">20</span>s · 🔥 ${state.quizStreak}d</span>
+        </div>
+        <div class="gold-card stack-md">
+          <strong style="font-size:15px;">${q.q}</strong>
+          <div class="stack-sm" id="quiz-options">
+            ${q.opts.map((o, i) => `<button class="btn btn-ghost btn-block" style="justify-content:flex-start;" onclick="answerQuiz(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+          </div>
+          <div id="quiz-feedback" style="display:none;font-size:12.5px;padding:10px;border-radius:10px;"></div>
+          <button class="btn btn-gold btn-block" id="btn-quiz-next" style="display:none;" onclick="nextQuiz()">Next Question →</button>
+        </div>
+      `;
+
+      quizInterval = setInterval(() => {
+        if (state.currentScreen !== 'quiz' || state.quizAnswered) return;
+        state.quizTimer--;
+        const el = document.getElementById('quiz-timer-val');
+        if (el) el.textContent = state.quizTimer;
+        if (state.quizTimer <= 0) answerQuiz(-1);
+      }, 1000);
+    }
+
+    window.answerQuiz = (idx) => {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const q = QUIZ_QUESTIONS[state.quizIdx];
+      const ok = idx === q.ans;
+      if (ok) state.quizScore++;
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      fb.style.background = ok ? 'var(--success-bg)' : 'var(--danger-bg)';
+      fb.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      fb.textContent = (ok ? '✓ Correct! ' : '✕ Not quite. ') + q.exp;
+      document.getElementById('btn-quiz-next').style.display = 'flex';
+    };
+    window.nextQuiz = () => { state.quizIdx++; renderQuiz(); };
+    window.restartQuiz = () => { state.quizIdx = 0; state.quizScore = 0; renderQuiz(); };
+
+    /* =========================================================================
+       12. ROLE SWITCHING & DEMO MODE
+       ========================================================================= */
+    function setRole(role) {
+      state.role = role;
+      document.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      const banner = document.getElementById('role-banner');
+      const quickTeacher = document.getElementById('btn-open-teacher-quick');
+      document.getElementById('profile-role-badge').textContent = role === 'maiya' ? 'Maiya (Teacher)' : role === 'cohost' ? 'Co-host' : 'Student';
+
+      if (role === 'student') {
+        banner.classList.remove('visible');
+        quickTeacher.style.display = 'none';
+      } else {
+        banner.classList.add('visible');
+        document.getElementById('role-banner-text').textContent = role === 'maiya' ? 'Role: Maiya (Teacher Mode)' : 'Role: Co-host Moderator';
+        quickTeacher.style.display = 'inline-flex';
+        navigate(role === 'maiya' ? 'teacher' : 'cohost');
+      }
+      closeModal('modal-demo');
+    }
+
+    /* =========================================================================
+       13. EVENT WIRING & TIMERS
+       ========================================================================= */
+    function bindEvents() {
+      // Bottom nav & quick actions
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', () => navigate(el.dataset.nav));
+      });
+      document.getElementById('btn-quick-shlokas').addEventListener('click', () => {
+        navigate('notes');
+        openShlokaZoom('n1');
+      });
+      document.getElementById('btn-home-join-live').addEventListener('click', () => navigate('live'));
+      document.getElementById('btn-home-remind').addEventListener('click', (e) => {
+        e.currentTarget.textContent = e.currentTarget.textContent.includes('Reminded') ? '🔔 Remind me' : '🔔 Reminded ✓';
+        showToast('Live class reminder updated');
+      });
+      document.getElementById('btn-share-shloka').addEventListener('click', () => {
+        showToast('Shloka copied! Share with family & satsang.');
+      });
+
+      // Notifications
+      document.getElementById('btn-open-notif-panel').addEventListener('click', () => { renderNotifications(); openModal('modal-notif-panel'); });
+      document.getElementById('btn-panel-full-notif').addEventListener('click', () => { closeModal('modal-notif-panel'); navigate('notifications'); });
+      document.getElementById('btn-mark-all-read').addEventListener('click', () => {
+        state.notifications.forEach(n => n.unread = false);
+        renderNotifications();
+        showToast('All notifications marked as read');
+      });
+
+      // Schedule toggle
+      document.getElementById('btn-toggle-timetable').addEventListener('click', (e) => {
+        state.timetableView = !state.timetableView;
+        document.getElementById('schedule-day-view').style.display = state.timetableView ? 'none' : 'flex';
+        document.getElementById('schedule-grid-view').style.display = state.timetableView ? 'flex' : 'none';
+        e.currentTarget.textContent = state.timetableView ? 'Day View' : 'Grid View';
+      });
+
+      // Live Class Tabs & Actions
+      document.querySelectorAll('[data-live-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-live-tab]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          ['chat', 'notes', 'quiz'].forEach(t => {
+            document.getElementById('live-tab-' + t).style.display = t === btn.dataset.liveTab ? 'block' : 'none';
+          });
+        });
+      });
+
+      document.getElementById('btn-send-chat').addEventListener('click', () => {
+        const inp = document.getElementById('live-chat-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        state.chatMessages.push({ user: state.user.name.split(' ')[0], text: txt });
+        inp.value = '';
+        renderChat();
+      });
+
+      document.getElementById('btn-raise-hand').addEventListener('click', (e) => {
+        if (state.onStage) return;
+        state.handRaised = !state.handRaised;
+        if (state.handRaised) {
+          e.currentTarget.textContent = `✋ Hand raised, you are #${state.queuePos} in queue`;
+          showToast('Hand raised! Maiya can bring you on stage.');
+          setTimeout(() => { if (state.handRaised && !state.onStage) putUserOnStage(); }, 8000);
+        } else {
+          e.currentTarget.textContent = '✋ Raise Hand';
+        }
+      });
+
+      document.getElementById('btn-stage-mute').addEventListener('click', (e) => {
+        state.stageMuted = !state.stageMuted;
+        e.currentTarget.textContent = state.stageMuted ? '🔇 Unmute' : '🎙️ Mute';
+      });
+      document.getElementById('btn-stage-leave').addEventListener('click', () => {
+        state.onStage = false;
+        document.getElementById('live-stage-box').style.display = 'none';
+        document.getElementById('btn-raise-hand').textContent = '✋ Raise Hand';
+        showToast('Left the stage');
+      });
+
+      // Teacher & Co-host
+      document.getElementById('btn-teacher-rotate').addEventListener('click', rotateStudentWall);
+      document.getElementById('btn-cohost-rotate').addEventListener('click', () => { rotateStudentWall(); showToast('Student wall rotated'); });
+      document.getElementById('btn-open-teacher-quick').addEventListener('click', () => navigate(state.role === 'cohost' ? 'cohost' : 'teacher'));
+      document.getElementById('btn-role-screen').addEventListener('click', () => navigate(state.role === 'cohost' ? 'cohost' : 'teacher'));
+      document.getElementById('btn-role-demo').addEventListener('click', () => openModal('modal-demo'));
+
+      document.getElementById('btn-cohost-announce').addEventListener('click', () => {
+        const inp = document.getElementById('cohost-announce-input');
+        const msg = inp.value.trim();
+        if (!msg) return;
+        state.tickerItems.unshift(msg);
+        document.getElementById('home-ticker-text').textContent = state.tickerItems.join('   ✦   ');
+        document.getElementById('live-pinned-banner').textContent = '📌 Pinned: ' + msg;
+        state.chatMessages.push({ user: 'Co-host 📢', text: msg });
+        renderChat();
+        addNotification('Class Announcement', msg, 'Announcements', 'live', '📢');
+        inp.value = '';
+      });
+
+      // Recordings & Notes
+      document.getElementById('btn-close-rec-player').addEventListener('click', () => {
+        document.getElementById('recording-player-card').style.display = 'none';
+      });
+      document.getElementById('btn-rec-playpause').addEventListener('click', (e) => {
+        e.currentTarget.textContent = e.currentTarget.textContent.includes('Play') ? '⏸ Pause' : '▶ Play';
+      });
+      document.querySelectorAll('#rec-speed-btns .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#rec-speed-btns .chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          showToast(`Playback speed: ${btn.dataset.speed}`);
+        });
+      });
+      document.getElementById('btn-download-pdf').addEventListener('click', () => showToast('Downloading Nimai_Pathshala_Notes.pdf...'));
+
+      // Shloka zoom
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        state.shlokaFontSize = Math.min(30, state.shlokaFontSize + 3);
+        document.getElementById('zoom-shloka-sanskrit').style.fontSize = state.shlokaFontSize + 'px';
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        state.shlokaFontSize = Math.max(14, state.shlokaFontSize - 3);
+        document.getElementById('zoom-shloka-sanskrit').style.fontSize = state.shlokaFontSize + 'px';
+      });
+      document.getElementById('btn-zoom-reset').addEventListener('click', () => {
+        state.shlokaFontSize = 20;
+        document.getElementById('zoom-shloka-sanskrit').style.fontSize = '20px';
+      });
+
+      // Profile
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.user.language = btn.dataset.lang;
+          showToast(`Language set to ${btn.dataset.lang}`);
+        });
+      });
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        document.getElementById('login-step-phone').style.display = 'flex';
+        document.getElementById('login-step-otp').style.display = 'none';
+        document.getElementById('login-step-consent').style.display = 'none';
+        setRole('student');
+        navigate('login');
+      });
+
+      // Demo Mode actions
+      document.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => setRole(b.dataset.role)));
+      document.getElementById('demo-pick-stage').addEventListener('click', () => {
+        closeModal('modal-demo');
+        navigate('live');
+        putUserOnStage();
+      });
+      document.getElementById('demo-rotate-wall').addEventListener('click', () => {
+        closeModal('modal-demo');
+        rotateStudentWall();
+        showToast('Student wall rotated');
+      });
+      document.getElementById('demo-flood-chat').addEventListener('click', () => {
+        closeModal('modal-demo');
+        ['Radhe Radhe 🙏', 'Jai Shri Krishna!', 'Maiya ki jai!', 'So peaceful!', 'Haribol!'].forEach((t, i) => {
+          state.chatMessages.push({ user: STUDENT_POOL[i][0] + ' (' + STUDENT_POOL[i][1] + ')', text: t });
+        });
+        renderChat();
+        showToast('5 new live chat messages added');
+      });
+      document.getElementById('demo-send-notif').addEventListener('click', () => {
+        closeModal('modal-demo');
+        addNotification('Class starts in 15 minutes', 'Keep your Bhagavad Gita ready for Maiya.', 'Classes', 'live', '⏰');
+      });
+      document.getElementById('demo-reschedule').addEventListener('click', () => {
+        closeModal('modal-demo');
+        const sun = SCHEDULE_DATA.find(s => s.id === 's4');
+        if (sun) {
+          sun.oldTime = '5:00 PM';
+          sun.time = '6:00 PM';
+          sun.end = '9:00 PM';
+          sun.status = 'Rescheduled';
+          state.selectedDayIdx = 6;
+          renderSchedule();
+          addNotification('Schedule Rescheduled', 'Sunday Hindi Gita moved from 5:00 PM to 6:00 PM.', 'Classes', 'schedule', '⏰');
+        }
+      });
+    }
+
+    function startBackgroundTimers() {
+      // Auto-slide Home banners every 4.5s
+      setInterval(() => {
+        state.bannerIdx = (state.bannerIdx + 1) % BANNERS.length;
+        updateCarousel();
+      }, 4500);
+
+      // Home live countdown
+      let secs = 15 * 60;
+      setInterval(() => {
+        secs = secs > 0 ? secs - 1 : 15 * 60;
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        const el = document.getElementById('home-countdown');
+        if (el) el.textContent = `Starts in 00:${m}:${s}`;
+      }, 1000);
+
+      // Live viewer count fluctuation (4,000 - 5,000) + periodic chat message
+      const autoChats = [
+        ['Kavya (Bengaluru)', 'Hare Krishna everyone! 🌸'],
+        ['Dev (Chandigarh)', 'This shloka explanation is so clear.'],
+        ['Gauri (Haridwar)', 'Pranam Maiya 🙏']
+      ];
+      let chatIdx = 0;
+      setInterval(() => {
+        const delta = Math.floor(Math.random() * 25) - 11;
+        state.liveViewers = Math.max(4050, Math.min(4980, state.liveViewers + delta));
+        const vc = document.getElementById('live-viewer-count');
+        if (vc) vc.textContent = state.liveViewers.toLocaleString();
+
+        if (state.currentScreen === 'live') {
+          const [u, t] = autoChats[chatIdx % autoChats.length];
+          chatIdx++;
+          state.chatMessages.push({ user: u, text: t });
+          if (state.chatMessages.length > 40) state.chatMessages.shift();
+          renderChat();
+        }
+      }, 5000);
+
+      // Rotate Teacher Wall every 10s
+      setInterval(() => {
+        if (state.currentScreen === 'teacher') rotateStudentWall();
+      }, 10000);
+
+      // Toast notification every 30s (after login)
+      setInterval(() => {
+        if (state.currentScreen !== 'splash' && state.currentScreen !== 'login') {
+          addNotification('Class Reminder', 'Class starts in 15 minutes — join early for kirtan.', 'Classes', 'live', '🪷');
+        }
+      }, 30000);
+    }
+
+    /* =========================================================================
+       14. BOOTSTRAP
+       ========================================================================= */
+    initLogos();
+    initAuth();
+    renderHome();
+    renderNotifications();
+    renderSchedule();
+    renderChat();
+    renderRecordings();
+    renderNotes();
+    renderTeacherWall();
+    renderCohostPanel();
+    bindEvents();
+    startBackgroundTimers();
+  </script>
+</body>
+</html>
